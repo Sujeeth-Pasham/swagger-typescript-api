@@ -64,11 +64,12 @@ export class TemplatesWorker {
     };
   };
 
-  cropExtension = (path: string) =>
-    this.config.templateExtensions.reduce(
-      (path, ext) => (path.endsWith(ext) ? path.replace(ext, "") : path),
-      path,
+  cropExtension = (path: string) => {
+    const extension = this.config.templateExtensions.find((ext) =>
+      path.endsWith(ext),
     );
+    return extension ? path.slice(0, -extension.length) : path;
+  };
 
   getTemplateFullPath = (path_: string, fileName: string) => {
     const raw = path.resolve(path_, "./", this.cropExtension(fileName));
